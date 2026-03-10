@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5 p-5 w-75 text-center border border-2 border-light">
+    <h3>Employee List</h3>
+    <table class="table table-bordered">
+        <tr>
+            <th>Image</th>
+            <th>Employee ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone Number</th>
+            <th>Designation</th>
+            <th>Salary</th>
+        </tr>
+        {% for i in employees %}
+        <tr>
+            <td>
+                {% if i.image %}
+                <img src="{{ i.image.url }}" height="120px" width="120px">
+                {% else %}
+                No image
+                {% endif %}
+            </td>
+            <td>{{ i.emp_id }}</td>
+            <td>{{ i.emp_name }}</td>
+            <td>{{ i.email }}</td>
+            <td>{{ i.phone_number }}</td>
+            <td>{{ i.designation }}</td>
+            <td>{{ i.salary }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}
